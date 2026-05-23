@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 Birthday Surprise for Afiya 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #001f3f 0%, #2c3e50 50%, #ffd700 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        /* Key 1 - Fruit Drink */
+        .key-section {
+            background: linear-gradient(135deg, #001f3f 0%, #ffd700 100%);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .key-section h1 {
+            color: #ffd700;
+            margin-bottom: 20px;
+            font-size: 28px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hint {
+            color: #fff;
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-style: italic;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ffd700;
+            border-radius: 8px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #001f3f;
+        }
+
+        input[type="text"]::placeholder {
+            color: #999;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #ffd700;
+            color: #001f3f;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #ffed4e;
+            transform: scale(1.05);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #001f3f 0%, #ffd700 100%);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: slideIn 0.5s ease;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-message h1 {
+            color: #ffd700;
+            font-size: 36px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            animation: bounce 0.6s ease;
+        }
+
+        .message-text {
+            color: #fff;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        /* Fireworks */
+        .fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .firework {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: explode 1s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Pictures Section */
+        .pictures-section {
+            display: none;
+            background: linear-gradient(135deg, #001f3f 0%, #ffd700 100%);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: slideIn 0.5s ease;
+        }
+
+        .pictures-section.show {
+            display: block;
+        }
+
+        .pictures-section h2 {
+            color: #ffd700;
+            margin-bottom: 20px;
+            font-size: 28px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .pictures-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .picture-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .picture-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+            border: 3px solid #ffd700;
+        }
+
+        .picture-item:hover img {
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .back-button {
+            background: #fff;
+            color: #001f3f;
+            margin-top: 20px;
+        }
+
+        .back-button:hover {
+            background: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Key 1 Section -->
+        <div class="key-section" id="keySection1">
+            <h1>🎂 Level 1: Unlock the Birthday Surprise 🎂</h1>
+            <p class="hint">💡 Hint: What is Afiya's favourite fruit drink? 🍹</p>
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    id="key1Input" 
+                    placeholder="Enter the answer..." 
+                    autocomplete="off"
+                >
+                <button onclick="checkKey1()">Unlock</button>
+            </div>
+            <div class="error-message" id="error1"></div>
+        </div>
+
+        <!-- Success Message & Key 2 Section -->
+        <div class="success-message" id="successMessage">
+            <h1>🎉 HAPPY BIRTHDAY AFIYA! 🎉</h1>
+            <p class="message-text">You're amazing! 🌟✨</p>
+        </div>
+
+        <!-- Key 2 Section -->
+        <div class="key-section" id="keySection2" style="display: none;">
+            <h1>🎨 Level 2: Reveal the Memories 🎨</h1>
+            <p class="hint">💡 Hint: What is Afiya's favourite colour? 🎨</p>
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    id="key2Input" 
+                    placeholder="Enter the answer..." 
+                    autocomplete="off"
+                >
+                <button onclick="checkKey2()">Unlock</button>
+            </div>
+            <div class="error-message" id="error2"></div>
+        </div>
+
+        <!-- Pictures Section -->
+        <div class="pictures-section" id="picturesSection">
+            <h2>✨ Beautiful Memories ✨</h2>
+            <div class="pictures-grid" id="picturesGrid"></div>
+            <button class="back-button" onclick="reset()">Back</button>
+        </div>
+    </div>
+
+    <!-- Fireworks Container -->
+    <div class="fireworks" id="fireworks"></div>
+
+    <script>
+        // Afiya's Beautiful Pictures - Add your image URLs here
+        const images = [
+            'https://via.placeholder.com/300x300?text=Afiya+Beautiful+Memory+1',
+            'https://via.placeholder.com/300x300?text=Afiya+Beautiful+Memory+2',
+            'https://via.placeholder.com/300x300?text=Afiya+Beautiful+Memory+3',
+            'https://via.placeholder.com/300x300?text=Afiya+Beautiful+Memory+4'
+        ];
+
+        const correctKey1 = 'mogumogu';
+        const correctKey2 = 'yellow';
+
+        function checkKey1() {
+            const input = document.getElementById('key1Input').value.toLowerCase().trim();
+            const errorDiv = document.getElementById('error1');
+
+            if (input === correctKey1) {
+                errorDiv.classList.remove('show');
+                document.getElementById('keySection1').style.display = 'none';
+                document.getElementById('successMessage').classList.add('show');
+                createFireworks();
+                
+                // Show next level after 3 seconds
+                setTimeout(() => {
+                    document.getElementById('successMessage').style.display = 'none';
+                    document.getElementById('keySection2').style.display = 'block';
+                }, 3000);
+            } else {
+                errorDiv.textContent = '❌ Wrong answer! Try again!';
+                errorDiv.classList.add('show');
+            }
+        }
+
+        function checkKey2() {
+            const input = document.getElementById('key2Input').value.toLowerCase().trim();
+            const errorDiv = document.getElementById('error2');
+
+            if (input === correctKey2) {
+                errorDiv.classList.remove('show');
+                document.getElementById('keySection2').style.display = 'none';
+                document.getElementById('picturesSection').classList.add('show');
+                displayPictures();
+                createFireworks();
+            } else {
+                errorDiv.textContent = '❌ Wrong answer! Try again!';
+                errorDiv.classList.add('show');
+            }
+        }
+
+        function displayPictures() {
+            const grid = document.getElementById('picturesGrid');
+            grid.innerHTML = '';
+            images.forEach((image, index) => {
+                const div = document.createElement('div');
+                div.className = 'picture-item';
+                div.style.animationDelay = `${index * 0.1}s`;
+                div.innerHTML = `<img src="${image}" alt="Memory ${index + 1}">`;
+                grid.appendChild(div);
+            });
+        }
+
+        function createFireworks() {
+            const container = document.getElementById('fireworks');
+            const colors = ['#001f3f', '#ffd700', '#ff69b4', '#00ff00', '#ff6347'];
+
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.className = 'firework';
+                    firework.style.left = Math.random() * 100 + '%';
+                    firework.style.top = Math.random() * 100 + '%';
+                    firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+                    const angle = (Math.random() * Math.PI * 2);
+                    const velocity = 5 + Math.random() * 10;
+                    const tx = Math.cos(angle) * velocity * 30;
+                    const ty = Math.sin(angle) * velocity * 30;
+
+                    firework.style.setProperty('--tx', tx + 'px');
+                    firework.style.setProperty('--ty', ty + 'px');
+
+                    container.appendChild(firework);
+                    setTimeout(() => firework.remove(), 1000);
+                }, i * 30);
+            }
+        }
+
+        function reset() {
+            document.getElementById('keySection1').style.display = 'block';
+            document.getElementById('keySection2').style.display = 'none';
+            document.getElementById('successMessage').classList.remove('show');
+            document.getElementById('picturesSection').classList.remove('show');
+            document.getElementById('key1Input').value = '';
+            document.getElementById('key2Input').value = '';
+            document.getElementById('error1').classList.remove('show');
+            document.getElementById('error2').classList.remove('show');
+        }
+
+        // Allow Enter key to submit
+        document.getElementById('key1Input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') checkKey1();
+        });
+
+        document.getElementById('key2Input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') checkKey2();
+        });
+    </script>
+</body>
+</html>
